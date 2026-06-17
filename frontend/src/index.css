@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bauhaus palette: primary red / blue / yellow + near-black on warm paper. */
+@layer base {
+  :root {
+    --background: 42 38% 94%;        /* warm cream paper */
+    --foreground: 0 0% 9%;           /* near-black ink */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --primary: 222 72% 42%;          /* Bauhaus blue */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 42 24% 89%;         /* warm light gray */
+    --secondary-foreground: 0 0% 9%;
+    --muted: 42 20% 90%;
+    --muted-foreground: 0 0% 34%;
+    --accent: 48 96% 52%;            /* Bauhaus yellow */
+    --accent-foreground: 0 0% 9%;
+    --destructive: 352 72% 47%;      /* Bauhaus red */
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 14% 80%;
+    --input: 40 14% 78%;
+    --ring: 222 72% 42%;
+    --radius: 0.125rem;              /* sharp, geometric corners */
+
+    /* Raw Bauhaus primaries for accents and geometric shapes */
+    --bauhaus-red: 352 72% 47%;
+    --bauhaus-blue: 222 72% 42%;
+    --bauhaus-yellow: 48 96% 52%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Bauhaus color helpers */
+.bg-bauhaus-red { background-color: hsl(var(--bauhaus-red)); }
+.bg-bauhaus-blue { background-color: hsl(var(--bauhaus-blue)); }
+.bg-bauhaus-yellow { background-color: hsl(var(--bauhaus-yellow)); }
+.text-bauhaus-red { color: hsl(var(--bauhaus-red)); }
+.text-bauhaus-blue { color: hsl(var(--bauhaus-blue)); }
+
+/* Thin, subtle scrollbars for the admin area */
+.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 4px; }

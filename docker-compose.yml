@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    container_name: nimbus-ecomm
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - DATABASE_PATH=/app/backend/data/store.db
+      - JWT_SECRET=change-me-in-production
+    volumes:
+      # Persist the SQLite database across container restarts.
+      - ecomm-data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  ecomm-data:
